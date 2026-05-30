@@ -1,0 +1,268 @@
+{
+  "title": "The Knight Turned Poet",
+  "scenes": [
+    {
+      "id": "scene_01",
+      "act": "Prologue — An Uneventful Time",
+      "text": "Before I was me, before the world carved its marks on my skin—",
+      "illustration": "A quiet sketch of a boy with glasses, head lowered",
+      "imagePath": "/assets/scene1.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_02",
+      "act": "Prologue — An Uneventful Time",
+      "text": "Before you were you, before life taught you how to hide your own face—",
+      "illustration": "A faceless girl outlined softly, fading at the edges",
+      "imagePath": "/assets/scene2.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_03",
+      "act": "Prologue — An Uneventful Time",
+      "text": "Before we grew up, before innocence slipped through our fingers—",
+      "illustration": "An empty swing still slightly moving",
+      "imagePath": "/assets/scene3.png",
+      "action": "Enter Act 1"
+    },
+    {
+      "id": "scene_04",
+      "act": "Act 1 — How I Found You",
+      "text": "They were simpler times. Friends, laughter, borrowed moments of joy—back when studying felt like our only responsibility.",
+      "illustration": "An open textbook with a pencil resting across it",
+      "imagePath": "/assets/scene4.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_05",
+      "act": "Act 1 — How I Found You",
+      "text": "You recognized me first. And like a blast from the past, my memories lit up too. Just like that, we became friends again—effortlessly, unexpectedly.",
+      "illustration": "Boy and girl sitting on steps, comfortable silence",
+      "imagePath": "/assets/scene5.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_06",
+      "act": "Act 1 — How I Found You",
+      "text": "You messaged me. Teased me. Played small pranks. Or maybe you were setting the stage for the biggest one of all.",
+      "illustration": "A phone with playful notification bubbles",
+      "imagePath": "/assets/scene6.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_07",
+      "act": "Act 1 — How I Found You",
+      "text": "We talked for hours. Days dissolving into nights, texts turning into calls, minutes becoming hours. It felt like we were inventing new ways to spend time together.",
+      "illustration": "Boy lying on bed, smiling into his phone",
+      "imagePath": "/assets/scene7.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_08",
+      "act": "Act 1 — How I Found You",
+      "text": "And then came that one fateful night. The boy—heart trembling—finally confessed his longing for the girl.",
+      "illustration": "A boy drawn inside a glowing heart",
+      "imagePath": "/assets/scene8.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_09",
+      "act": "Act 1 — How I Found You",
+      "text": "He waited for sunrise, hoping the morning would bring an answer he had dreamt of a thousand times.",
+      "illustration": "Boy sitting by a window as dawn breaks",
+      "imagePath": "/assets/scene9.png",
+      "action": "Enter Act 2"
+    },
+    {
+      "id": "scene_10",
+      "act": "Act 2 — It Was All in Vain",
+      "text": "We were together. The duration never mattered. Because the boy had already lived a hundred lifetimes with you—only to walk this one alone.",
+      "illustration": "Boy smoking, half his silhouette turning into smoke",
+      "imagePath": "/assets/scene10.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_11",
+      "act": "Act 2 — It Was All in Vain",
+      "text": "Dejected.",
+      "illustration": "Boy sitting on the floor, back against the wall",
+      "imagePath": "/assets/scene11.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_12",
+      "act": "Act 2 — It Was All in Vain",
+      "text": "Alone.",
+      "illustration": "Empty bench under a dead streetlight",
+      "imagePath": "/assets/scene12.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_13",
+      "act": "Act 2 — It Was All in Vain",
+      "text": "Waiting to be departed from himself.",
+      "illustration": "His shadow stepping ahead while he stays behind",
+      "imagePath": "/assets/scene13.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_14",
+      "act": "Act 2 — It Was All in Vain",
+      "text": "He still tells the story—every detail, every smile, every late-night call engraved in him.",
+      "illustration": "Boy smiling faintly while on a late-night call",
+      "imagePath": "/assets/scene14.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_15",
+      "act": "Act 2 — It Was All in Vain",
+      "text": "But he remembers far more than just your smile—he remembers the entire universe you left inside him.",
+      "illustration": "A vast blueprint of a cosmos, faint and empty",
+      "imagePath": "/assets/scene15.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_16",
+      "act": "Act 2 — It Was All in Vain",
+      "text": "The big bang that happened in his heart, creating galaxies of memories that refuse to fade.",
+      "illustration": "Swirling cosmic dust patterns forming slowly",
+      "imagePath": "/assets/scene16.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_17",
+      "act": "Act 2 — It Was All in Vain",
+      "text": "Each star still burns with your smile—cruelly bright, painfully warm—and that big bang repeats itself every time your name crosses his mind.",
+      "illustration": "A glowing galaxy inside the outline of his ribcage",
+      "imagePath": "/assets/scene17.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_18",
+      "act": "Act 2 — It Was All in Vain",
+      "text": "He forgot his past self just to survive the present—but he couldn’t erase what you left shackled behind.",
+      "illustration": "Faint chains wrapped around an empty space",
+      "action": "Next",
+      "imagePath": "/assets/scene18.png"
+    },
+    {
+      "id": "scene_19",
+      "act": "Act 2 — It Was All in Vain",
+      "text": "We don’t love again. Not the same way. In books, they call it “character development.” But in reality, it is simply the death of innocence.",
+      "illustration": "A gravestone with a single tulip in front of it",
+      "action": "Next",
+      "imagePath": "/assets/scene19.png"
+    },
+    {
+      "id": "scene_20",
+      "act": "Act 2 — It Was All in Vain",
+      "text": "Society never teaches us how to mend. It only teaches us how to look Strong—",
+      "illustration": "Bicep with a scar",
+      "imagePath": "/assets/scene20.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_21",
+      "act": "Act 2 — It Was All in Vain",
+      "text": "Responsible—",
+      "illustration": "A small boy in formal clothes and a briefcase",
+      "imagePath": "/assets/scene21.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_22",
+      "act": "Act 2 — It Was All in Vain",
+      "text": "Unaffected—",
+      "illustration": "A boy with a blank smile",
+      "imagePath": "/assets/scene22.png",
+      "action": "Enter Act 3"
+    },
+    {
+      "id": "scene_23",
+      "act": "Act 3 — Me Now",
+      "text": "I won’t talk about what happened. I won’t regret the time I had with you. I won’t immortalize the pain by giving it more space than it deserves.",
+      "illustration": "A completely blank canvas, vast and quiet",
+      "action": "Next",
+      "imagePath": "/assets/scene23.png"
+    },
+    {
+      "id": "scene_24",
+      "act": "Act 3 — Me Now",
+      "text": "Life went on—slowly, unevenly.",
+      "illustration": "An unaligned, jagged line tracking across a page",
+      "imagePath": "/assets/scene24.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_25",
+      "act": "Act 3 — Me Now",
+      "text": "I cried into my scars. I ruined myself quietly. I became someone I could barely recognize.",
+      "illustration": "A heavily distorted shadow reflecting on water",
+      "imagePath": "/assets/scene25.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_26",
+      "act": "Act 3 — Me Now",
+      "text": "Is that what you think happened?",
+      "illustration": "The perspective shifts, looking straight forward",
+      "imagePath": "/assets/scene26.png",
+      "action": "No."
+    },
+    {
+      "id": "scene_27",
+      "act": "Act 3 — Me Now",
+      "text": "I cried enough to learn how to wipe my own tears.",
+      "illustration": "Boy in rain wiping his face with his sleeve",
+      "imagePath": "/assets/scene27.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_28",
+      "act": "Act 3 — Me Now",
+      "text": "I ruined myself enough to finally know when to stop.",
+      "illustration": "A hand open, letting sand drop through fingers",
+      "imagePath": "/assets/scene28.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_29",
+      "act": "Act 3 — Me Now",
+      "text": "I still recognize the little boy in me—but I placed him in a cage to protect him from the world…and from myself.",
+      "illustration": "A tiny glowing spark safely protected inside an intricate wire frame",
+      "imagePath": "/assets/scene29.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_30",
+      "act": "Act 3 — Me Now",
+      "text": "I changed. Not because of you. Not for you. But for that last spark in me that still wanted to live.",
+      "illustration": "The wire cage opening, light radiating outwards",
+      "imagePath": "/assets/scene30.png",
+      "action": "Next"
+    },
+    {
+      "id": "scene_31",
+      "act": "Act 3 — Me Now",
+      "text": "I still remember saying, “I’ll be your knight in shining armor.”",
+      "illustration": "A faint gleaming reflection of heavy iron armor panels",
+      "action": "Next",
+      "imagePath": "/assets/scene31.png"
+    },
+    {
+      "id": "scene_32",
+      "act": "Act 3 — Me Now",
+      "text": "But the knight has thrown away his sword.",
+      "illustration": "A kneeling knight, sword fallen from his hand",
+      "imagePath": "/assets/scene32.png",
+      "action": "Cast off the armor"
+    },
+    {
+      "id": "scene_33",
+      "act": "Act 3 — Me Now",
+      "text": "He cast off his armor—and picked up a pen instead.",
+      "illustration": "A knight all bloodied with a pen in his hand",
+      "action": "Fin"
+    }
+  ]
+}
