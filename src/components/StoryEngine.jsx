@@ -5,10 +5,16 @@ import storyData from '../data/story.json';
 import {
   parseSceneNumber,
   getImagePath,
+  isLastScene,
   sceneVariants,
   illustrationVariants,
   splashVariants,
 } from '../utils/storyHelpers';
+import { colors, fonts, fadeUpProps } from '../utils/theme';
+import CornerBracket from './CornerBracket';
+
+const TRANSITION_SCENE_INDEX = 31;
+const TRANSITION_DURATION_MS = 2000;
 
 const StoryEngine = () => {
   const [showSplash, setShowSplash] = useState(true);
@@ -22,14 +28,13 @@ const StoryEngine = () => {
   };
 
   const handleNext = () => {
-    // If the reader is on Scene 32 (which is index 31 in the zero-indexed array)
-    if (sceneIndex === 31) {
+    if (sceneIndex === TRANSITION_SCENE_INDEX) {
       setIsTransitioning(true);
       setTimeout(() => {
-        setSceneIndex(32); // Advance cleanly to Scene 33 (index 32)
+        setSceneIndex(TRANSITION_SCENE_INDEX + 1);
         setIsTransitioning(false);
-      }, 2000);
-    } else if (sceneIndex < storyData.scenes.length - 1) {
+      }, TRANSITION_DURATION_MS);
+    } else if (!isLastScene(sceneIndex, storyData.scenes.length)) {
       setSceneIndex((prev) => prev + 1);
     }
   }; 
@@ -61,31 +66,26 @@ const StoryEngine = () => {
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [showSplash, sceneIndex, isTransitioning]); // Fixed variable reference here
+  }, [showSplash, sceneIndex, isTransitioning]);
 
   return (
-    <div style={{ height: '100vh', width: '100vw', backgroundColor: '#FDFDFD', color: '#262626', fontFamily: 'Georgia, serif', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden', padding: '0 64px' }}>
+    <div style={{ height: '100vh', width: '100vw', backgroundColor: colors.background, color: colors.text, fontFamily: fonts.serif, display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden', padding: '0 64px' }}>
       
-      {/* Corner Brackets */}
-      <div style={{ position: 'absolute', top: '48px', right: '48px', borderTop: '1px solid #d4d4d8', borderRight: '1px solid #d4d4d8', padding: '12px' }}>
-        <Shield style={{ width: '24px', height: '24px', strokeWidth: 1.5, opacity: 0.65, color: '#262626' }} />
-      </div>
-      <div style={{ position: 'absolute', bottom: '48px', left: '48px', borderBottom: '1px solid #d4d4d8', borderLeft: '1px solid #d4d4d8', padding: '12px' }}>
-        <Feather style={{ width: '24px', height: '24px', strokeWidth: 1.5, opacity: 0.65, color: '#262626' }} />
-      </div>
+      <CornerBracket position="top-right" icon={Shield} />
+      <CornerBracket position="bottom-left" icon={Feather} />
 
       <AnimatePresence mode="wait">
         {showSplash ? (
           <motion.div variants={splashVariants} initial="enter" animate="center" exit="exit" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 60px' }}>
-            <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }} style={{ fontWeight: 400, letterSpacing: '0.15em', fontSize: '3rem', marginBottom: '30px' }}>The Knight Turned Poet</motion.h1>
-            <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }} style={{ fontFamily: 'Inter, sans-serif', fontWeight: 300, letterSpacing: '0.1em', fontSize: '0.85rem', color: '#737373', marginBottom: '120px' }}>An Interactive Manuscript</motion.p>
-            <motion.button onClick={handleOpenCover} style={{ fontFamily: 'Inter, sans-serif', fontWeight: 300, letterSpacing: '0.1em', fontSize: '0.9rem', background: 'none', border: 'none', color: '#262626', cursor: 'pointer', padding: '16px 32px' }}>[ Open Cover ]</motion.button>
+            <motion.h1 {...fadeUpProps(1, 0.3, 30)} style={{ fontWeight: 400, letterSpacing: '0.15em', fontSize: '3rem', marginBottom: '30px' }}>The Knight Turned Poet</motion.h1>
+            <motion.p {...fadeUpProps(0.8, 0.6)} style={{ fontFamily: fonts.sans, fontWeight: 300, letterSpacing: '0.1em', fontSize: '0.85rem', color: colors.textMuted, marginBottom: '120px' }}>An Interactive Manuscript</motion.p>
+            <motion.button onClick={handleOpenCover} style={{ fontFamily: fonts.sans, fontWeight: 300, letterSpacing: '0.1em', fontSize: '0.9rem', background: 'none', border: 'none', color: colors.text, cursor: 'pointer', padding: '16px 32px' }}>[ Open Cover ]</motion.button>
           </motion.div>
         ) : (
           <>
             <AnimatePresence>
               {isTransitioning && (
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.5, ease: 'easeInOut' }} style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: '#FDFDFD', zIndex: 1000 }} />
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.5, ease: 'easeInOut' }} style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: colors.background, zIndex: 1000 }} />
               )}
             </AnimatePresence>
 
@@ -93,14 +93,14 @@ const StoryEngine = () => {
               
               {/* Left Column - Prose Text */}
               <div style={{ width: '50%', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-start' }}>
-                <motion.h2 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }} style={{ fontFamily: 'Inter, sans-serif', fontWeight: 300, fontStyle: 'italic', fontSize: '0.85rem', color: '#737373', marginBottom: '24px' }}>
+                <motion.h2 {...fadeUpProps(0.8, 0.2)} style={{ fontFamily: fonts.sans, fontWeight: 300, fontStyle: 'italic', fontSize: '0.85rem', color: colors.textMuted, marginBottom: '24px' }}>
                   Scene {parseSceneNumber(currentScene.id)}: {currentScene.act}
                 </motion.h2>
-                <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }} style={{ fontSize: '1.5rem', lineHeight: 1.8, fontWeight: 400, color: '#262626', marginBottom: '48px' }}>
+                <motion.p {...fadeUpProps(0.8, 0.3)} style={{ fontSize: '1.5rem', lineHeight: 1.8, fontWeight: 400, color: colors.text, marginBottom: '48px' }}>
                   {currentScene.text}
                 </motion.p>
-                {sceneIndex < storyData.scenes.length - 1 && (
-                  <motion.button onClick={handleNext} style={{ fontFamily: 'Inter, sans-serif', fontWeight: 300, letterSpacing: '0.15em', textTransform: 'uppercase', fontSize: '0.85rem', background: 'none', border: 'none', color: '#262626', cursor: 'pointer', padding: '14px 28px', textAlign: 'left' }}>
+                {!isLastScene(sceneIndex, storyData.scenes.length) && (
+                  <motion.button onClick={handleNext} style={{ fontFamily: fonts.sans, fontWeight: 300, letterSpacing: '0.15em', textTransform: 'uppercase', fontSize: '0.85rem', background: 'none', border: 'none', color: colors.text, cursor: 'pointer', padding: '14px 28px', textAlign: 'left' }}>
                     {currentScene.action}
                   </motion.button>
                 )}
