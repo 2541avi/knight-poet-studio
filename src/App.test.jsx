@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import App from './App';
 
 describe('App', () => {
-  it('renders the StoryEngine splash screen', () => {
+  it('renders the StoryEngine splash screen title', () => {
     render(<App />);
     expect(screen.getByText('The Knight Turned Poet')).toBeInTheDocument();
   });

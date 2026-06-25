@@ -9,6 +9,8 @@ import {
   splashVariants,
 } from './storyHelpers';
 
+// ── parseSceneNumber ────────────────────────────────────────────────
+
 describe('parseSceneNumber', () => {
   it('parses single-digit scene ids', () => {
     expect(parseSceneNumber('scene_01')).toBe(1);
@@ -25,42 +27,44 @@ describe('parseSceneNumber', () => {
   });
 });
 
+// ── getImagePath ────────────────────────────────────────────────────
+
 describe('getImagePath', () => {
-  it('builds correct path for scene_01', () => {
-    expect(getImagePath('scene_01')).toBe('/assets/Scene 1.png');
-  });
-
-  it('builds correct path for scene_15', () => {
-    expect(getImagePath('scene_15')).toBe('/assets/Scene 15.png');
-  });
-
-  it('builds correct path for scene_33', () => {
-    expect(getImagePath('scene_33')).toBe('/assets/Scene 33.png');
+  it.each([
+    ['scene_01', '/assets/Scene 1.png'],
+    ['scene_15', '/assets/Scene 15.png'],
+    ['scene_33', '/assets/Scene 33.png'],
+  ])('builds correct path for %s', (input, expected) => {
+    expect(getImagePath(input)).toBe(expected);
   });
 });
 
+// ── clampIndex ──────────────────────────────────────────────────────
+
 describe('clampIndex', () => {
-  it('returns 0 when index is negative', () => {
+  it('clamps negative indices to 0', () => {
     expect(clampIndex(-1, 10)).toBe(0);
     expect(clampIndex(-100, 5)).toBe(0);
   });
 
-  it('returns the last valid index when index exceeds length', () => {
+  it('clamps indices past the end to the last valid index', () => {
     expect(clampIndex(10, 10)).toBe(9);
     expect(clampIndex(100, 5)).toBe(4);
   });
 
-  it('returns the index when it is within bounds', () => {
+  it('returns the index unchanged when within bounds', () => {
     expect(clampIndex(0, 10)).toBe(0);
     expect(clampIndex(5, 10)).toBe(5);
     expect(clampIndex(9, 10)).toBe(9);
   });
 
-  it('handles length of 1', () => {
+  it('handles a single-element array', () => {
     expect(clampIndex(0, 1)).toBe(0);
     expect(clampIndex(1, 1)).toBe(0);
   });
 });
+
+// ── isLastScene ─────────────────────────────────────────────────────
 
 describe('isLastScene', () => {
   it('returns true for the last index', () => {
@@ -76,6 +80,8 @@ describe('isLastScene', () => {
     expect(isLastScene(8, 10)).toBe(false);
   });
 });
+
+// ── Animation variants ──────────────────────────────────────────────
 
 describe('animation variants', () => {
   it('sceneVariants has enter, center, exit states', () => {
