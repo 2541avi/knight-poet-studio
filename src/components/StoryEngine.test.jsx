@@ -3,6 +3,27 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import StoryEngine from './StoryEngine';
 import storyData from '../data/story.json';
 
+// ── Helpers ─────────────────────────────────────────────────────────
+
+const scenes = storyData.scenes;
+
+function renderAndOpenCover() {
+  render(<StoryEngine />);
+  fireEvent.click(screen.getByText('[ Open Cover ]'));
+}
+
+function pressKey(key) {
+  fireEvent.keyDown(window, { key });
+}
+
+async function expectSceneVisible(index) {
+  await waitFor(() => {
+    expect(screen.getByText(scenes[index].text)).toBeInTheDocument();
+  });
+}
+
+// ── Tests ───────────────────────────────────────────────────────────
+
 describe('StoryEngine', () => {
   beforeEach(() => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
@@ -11,6 +32,8 @@ describe('StoryEngine', () => {
   afterEach(() => {
     vi.useRealTimers();
   });
+
+  // ── Splash screen ───────────────────────────────────────────────
 
   describe('splash screen', () => {
     it('renders title on splash screen', () => {
@@ -29,125 +52,104 @@ describe('StoryEngine', () => {
     });
 
     it('hides splash screen after clicking Open Cover', async () => {
-      render(<StoryEngine />);
-      fireEvent.click(screen.getByText('[ Open Cover ]'));
+      renderAndOpenCover();
       await waitFor(() => {
         expect(screen.queryByText('The Knight Turned Poet')).not.toBeInTheDocument();
       });
     });
 
     it('shows the first scene after dismissing splash', async () => {
-      render(<StoryEngine />);
-      fireEvent.click(screen.getByText('[ Open Cover ]'));
-      await waitFor(() => {
-        expect(screen.getByText(storyData.scenes[0].text)).toBeInTheDocument();
-      });
+      renderAndOpenCover();
+      await expectSceneVisible(0);
     });
   });
 
-  describe('scene navigation', () => {
-    const openCover = () => {
-      fireEvent.click(screen.getByText('[ Open Cover ]'));
-    };
+  // ── Scene navigation (button clicks) ───────────────────────────
 
+  describe('scene navigation', () => {
     it('displays scene heading with act name', async () => {
-      render(<StoryEngine />);
-      openCover();
+      renderAndOpenCover();
       await waitFor(() => {
         expect(screen.getByText(/Scene 1:/)).toBeInTheDocument();
-        expect(screen.getByText(new RegExp(storyData.scenes[0].act))).toBeInTheDocument();
+        expect(screen.getByText(new RegExp(scenes[0].act))).toBeInTheDocument();
       });
     });
 
     it('displays the action button text from story data', async () => {
-      render(<StoryEngine />);
-      openCover();
+      renderAndOpenCover();
       await waitFor(() => {
-        expect(screen.getByText(storyData.scenes[0].action)).toBeInTheDocument();
+        expect(screen.getByText(scenes[0].action)).toBeInTheDocument();
       });
     });
 
     it('advances to next scene on action button click', async () => {
-      render(<StoryEngine />);
-      openCover();
-      await waitFor(() => {
-        expect(screen.getByText(storyData.scenes[0].text)).toBeInTheDocument();
-      });
-      fireEvent.click(screen.getByText(storyData.scenes[0].action));
-      await waitFor(() => {
-        expect(screen.getByText(storyData.scenes[1].text)).toBeInTheDocument();
-      });
+      renderAndOpenCover();
+      await expectSceneVisible(0);
+
+      fireEvent.click(screen.getByText(scenes[0].action));
+      await expectSceneVisible(1);
     });
 
     it('renders scene illustration image with correct src and alt', async () => {
-      render(<StoryEngine />);
-      openCover();
+      renderAndOpenCover();
       await waitFor(() => {
-        const img = screen.getByAltText(storyData.scenes[0].illustration);
+        const img = screen.getByAltText(scenes[0].illustration);
         expect(img).toBeInTheDocument();
         expect(img).toHaveAttribute('src', '/assets/Scene 1.png');
       });
     });
   });
 
+  // ── Keyboard navigation ─────────────────────────────────────────
+
   describe('keyboard navigation', () => {
     it('opens cover with Space key', async () => {
       render(<StoryEngine />);
-      fireEvent.keyDown(window, { key: ' ' });
+      pressKey(' ');
       await waitFor(() => {
         expect(screen.queryByText('The Knight Turned Poet')).not.toBeInTheDocument();
-        expect(screen.getByText(storyData.scenes[0].text)).toBeInTheDocument();
       });
+      await expectSceneVisible(0);
     });
 
     it('opens cover with ArrowRight key', async () => {
       render(<StoryEngine />);
-      fireEvent.keyDown(window, { key: 'ArrowRight' });
-      await waitFor(() => {
-        expect(screen.getByText(storyData.scenes[0].text)).toBeInTheDocument();
-      });
+      pressKey('ArrowRight');
+      await expectSceneVisible(0);
     });
 
     it('advances scene with ArrowRight after cover is opened', async () => {
       render(<StoryEngine />);
-      fireEvent.keyDown(window, { key: 'ArrowRight' });
-      await waitFor(() => {
-        expect(screen.getByText(storyData.scenes[0].text)).toBeInTheDocument();
-      });
-      fireEvent.keyDown(window, { key: 'ArrowRight' });
-      await waitFor(() => {
-        expect(screen.getByText(storyData.scenes[1].text)).toBeInTheDocument();
-      });
+      pressKey('ArrowRight');
+      await expectSceneVisible(0);
+
+      pressKey('ArrowRight');
+      await expectSceneVisible(1);
     });
 
     it('goes back with ArrowLeft', async () => {
       render(<StoryEngine />);
-      fireEvent.keyDown(window, { key: 'ArrowRight' }); // open cover
-      await waitFor(() => {
-        expect(screen.getByText(storyData.scenes[0].text)).toBeInTheDocument();
-      });
-      fireEvent.keyDown(window, { key: 'ArrowRight' }); // go to scene 2
-      await waitFor(() => {
-        expect(screen.getByText(storyData.scenes[1].text)).toBeInTheDocument();
-      });
-      fireEvent.keyDown(window, { key: 'ArrowLeft' }); // back to scene 1
-      await waitFor(() => {
-        expect(screen.getByText(storyData.scenes[0].text)).toBeInTheDocument();
-      });
+      pressKey('ArrowRight');
+      await expectSceneVisible(0);
+
+      pressKey('ArrowRight');
+      await expectSceneVisible(1);
+
+      pressKey('ArrowLeft');
+      await expectSceneVisible(0);
     });
 
     it('does not go below scene index 0 with ArrowLeft', async () => {
       render(<StoryEngine />);
-      fireEvent.keyDown(window, { key: 'ArrowRight' }); // open cover
-      await waitFor(() => {
-        expect(screen.getByText(storyData.scenes[0].text)).toBeInTheDocument();
-      });
-      fireEvent.keyDown(window, { key: 'ArrowLeft' }); // try to go before first scene
-      await waitFor(() => {
-        expect(screen.getByText(storyData.scenes[0].text)).toBeInTheDocument();
-      });
+      pressKey('ArrowRight');
+      await expectSceneVisible(0);
+
+      pressKey('ArrowLeft');
+      await expectSceneVisible(0);
     });
   });
+
+  // ── Corner decorations ──────────────────────────────────────────
 
   describe('corner decorations', () => {
     it('renders Shield and Feather icons', () => {
@@ -157,33 +159,22 @@ describe('StoryEngine', () => {
     });
   });
 
+  // ── Scene 32 special transition ─────────────────────────────────
+
   describe('scene 32 transition', () => {
     it('triggers transition overlay at scene index 31', async () => {
       render(<StoryEngine />);
-      fireEvent.keyDown(window, { key: 'ArrowRight' }); // open cover
+      pressKey('ArrowRight');
+      await expectSceneVisible(0);
 
-      await waitFor(() => {
-        expect(screen.getByText(storyData.scenes[0].text)).toBeInTheDocument();
-      });
-
-      // Navigate to scene index 31
       for (let i = 0; i < 31; i++) {
-        fireEvent.keyDown(window, { key: 'ArrowRight' });
+        pressKey('ArrowRight');
       }
+      await expectSceneVisible(31);
 
-      await waitFor(() => {
-        expect(screen.getByText(storyData.scenes[31].text)).toBeInTheDocument();
-      });
-
-      // Trigger the special transition at scene 31 → 32
-      fireEvent.keyDown(window, { key: 'ArrowRight' });
-
-      // Advance past the 2-second timeout
+      pressKey('ArrowRight');
       vi.advanceTimersByTime(2500);
-
-      await waitFor(() => {
-        expect(screen.getByText(storyData.scenes[32].text)).toBeInTheDocument();
-      });
+      await expectSceneVisible(32);
     });
   });
 });
